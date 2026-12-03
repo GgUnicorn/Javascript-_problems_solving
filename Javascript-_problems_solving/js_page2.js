@@ -10,6 +10,11 @@ dupRemove([2,3,4,2,6,3,4,7,9]);
 
 const daytime = ()=>{
     let day = new Date();
-    console.log(day)
+    console.log("Date : ",day.getDate())
+    console.log("Day : ",day.getDay())
+    console.log("Time : ",day.getHours(),":",day.getMinutes());
 }
 daytime();
+
+// ************* program-12 : program to calculate multiplication and division of Two Numbers ************* //
+
