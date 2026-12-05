@@ -104,3 +104,106 @@ const GCDRecur = (a,b) => {
     return GCDRecur(b, a%b);
 }
 console.log(`GCD : `,GCDRecur(48,18));
+
+// ************* program-25: program to print fibanaci sequence of given number **************** //
+
+const fibonaci = (n) => {
+    // n=10 => sum =0 => sum = sum+i; 
+    let a = 0;
+    let b = 1;
+    for(let i=0;i<n;i++){
+        console.log(a);     // 0,1,
+        let next = a+b;        //0+1 => 1
+        a = b;
+        b = next;
+    }
+}
+fibonaci(10);
+
+// ************* program-26: program to generate passcal triangle for given rows **************** //
+
+const passcal = (n) => {
+    let triangle = [];
+    for(let i=0; i<n; i++){
+        let row = [];
+        for(let j=0; j<=i; j++){
+            if(j===0 || j===i){
+                row.push(1);
+            }else{
+                row.push(triangle[i-1][j-1]+triangle[i-1][j]);
+            }
+        }
+        triangle.push(row);
+    }
+    console.log(triangle);
+}
+passcal(5);
+
+// ************* program-27: program to sort an elements of an array using bubble sort algorithm  **************** //
+
+const bubbleSort = (arr) => {
+    let temp = 0;
+    for(let i=0; i<arr.length; i++){
+        for(let j=0; j<arr.length-1; j++){
+            if(arr[j] > arr [j+1]){
+                temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+            
+        }
+    }
+    console.log(arr)
+}
+bubbleSort([5,2,3,4,1])              //// this is not finished problem
+
+// ************* program-28: program to js for loop that will iterate from 0 to given no. check each no is even or odd  **************** //
+
+const forLoop = (n) => {
+    for(let i=0; i<n; i++){
+        if(i%2 === 0){
+            console.log(`${i} is even`);
+        }else{
+            console.log(`${i} is odd`);
+        }
+    }
+}
+forLoop(9);
+
+// ************* program-29: program to find grades for the given marks as inputs: for marks >90 A, marks >80 B, marks>70 C, marks >60 D, marks > 50 E, marks <50 will be Fail  **************** //
+
+const grades = (marks) => {
+    switch(true){
+        case marks>90:
+            return "A";
+                break;
+        case marks>80:
+            return "B";
+                break;
+        case marks>70:
+            return "C";
+                break;
+        case marks>60:
+            return "D";
+                break;
+        case marks>=50:
+            return "E";
+                break;
+        default:
+            return "Fail";
+
+    }
+   
+}
+console.log(grades(12));
+
+// ************* program-30: program to inform the user to eligible to vote or not for input given by user as age  **************** //
+
+function isEligible(n){
+    if(n.age>=18){
+        console.log(`${n.name} is eligible for VOTE`);
+    }else{
+        console.log(`${n.name} is not eligible for VOTE`);
+    }
+}
+isEligible({name:"hilbart", age:67});
