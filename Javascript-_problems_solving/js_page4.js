@@ -54,15 +54,75 @@ getUserDatas();
 // ************* program-35: write a javascript program to clone an array using object.assign , JSON.parse and JSON.stringify and spreadoperator  **************** //
 
 const cloneArray = (arr) => {
-    let newArray = {...arr}
+    let newArray = [...arr];
     console.log(newArray);
 }
 cloneArray([2,3,4,5,6]);
 
-// ************* program - 35.1 : JSON.parse program       **************** //
+// ************* program - 35.1 : JSON.parse program and JSON.stringify program      **************** //
 
 const parse = (arr) => {
-    let newData = arr.parse();
-    console.log(newdata);
+    let newData = JSON.parse(JSON.stringify(arr));
+    console.log(newData);
 }
 parse([2,3,4,5,6,2]);
+parse([{"user":"ant","tool":"ball","pet":"cat"}]);
+
+// ************* program - 35.2 :  object.assign     **************** //
+
+const objArr = (arr) => {
+    let newobj = Object.assign([],arr);
+    console.log(newobj);
+}
+objArr([1,3,4,2,1]);
+
+// ************* program-36: write a javascript program to use filter method to seperate all even numbers in the array of numbers from 1 to 20  **************** //
+
+const filterEven = () => {
+    let arr = [];
+    let newArr = [] ; 
+    for(let i = 1; i<=20; i++){
+        arr.push(i);
+        newArr = arr.filter((item)=>item%2===0);
+    }
+
+    console.log(newArr);
+}
+filterEven();
+
+// ************* program-37: write a javascript program to use filter method to seperate all odd numbers in the array of numbers from 1 to 20  **************** //
+
+const filterOdd = () => {
+    let arr = [];
+    let newArr = [] ; 
+    for(let i = 1; i<=20; i++){
+        arr.push(i);
+        newArr = arr.filter((item)=>item%2!==0);
+    }
+
+    console.log(newArr);
+}
+filterOdd();
+
+// ************* program-38: write a javascript program to check whether the given number is present in array and return true if present and false if doesnt exist  **************** //
+
+const ispresent = (n) => {
+    let arr = [1,2,3,4,5,6,7,8];
+    let result = arr.includes(n);
+    console.log(result);
+}
+ispresent(50);
+
+// ************* program-39: write a javascript program to use filter method to print all the numbers that are divisible by 2 in array of numbers from 1-20  **************** //
+
+const divbytwo = () => {
+    let arr = [];
+    let newArr = [];
+    for(let i = 1; i<20; i++){
+        i%2===0?arr.push(i):false;
+        // arr.push(i);
+    }
+    newArr = arr.filter(inp => inp%2===0);
+    console.log(arr)
+}
+divbytwo();
