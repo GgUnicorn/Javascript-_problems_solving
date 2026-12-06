@@ -53,3 +53,16 @@ getUserDatas();
 
 // ************* program-35: write a javascript program to clone an array using object.assign , JSON.parse and JSON.stringify and spreadoperator  **************** //
 
+const cloneArray = (arr) => {
+    let newArray = {...arr}
+    console.log(newArray);
+}
+cloneArray([2,3,4,5,6]);
+
+// ************* program - 35.1 : JSON.parse program       **************** //
+
+const parse = (arr) => {
+    let newData = arr.parse();
+    console.log(newdata);
+}
+parse([2,3,4,5,6,2]);
